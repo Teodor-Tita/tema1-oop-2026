@@ -16,12 +16,24 @@ public class ImbalanceVolumePoint extends MarketDataPoint {
 
     @Override
     public String validate() {
-        if (positiveImbalanceVol == null || positiveImbalanceVol < MIN_VOLUME) {
-            return "Invalid positiveImbalanceVol " + getIntervalIndex();
+        if (positiveImbalanceVol == null) {
+            return "PositiveImbalanceVol is null; interval skipped.";
         }
-        if (negativeImbalanceVol == null || negativeImbalanceVol < MIN_VOLUME) {
-            return "Invalid negativeImbalanceVol " + getIntervalIndex();
+
+        if (positiveImbalanceVol < MIN_VOLUME) {
+            return "PositiveImbalanceVol " + positiveImbalanceVol
+                    + " is below the minimum allowed value 0; interval skipped.";
         }
+
+        if (negativeImbalanceVol == null) {
+            return "NegativeImbalanceVol is null; interval skipped.";
+        }
+
+        if (negativeImbalanceVol < MIN_VOLUME) {
+            return "NegativeImbalanceVol " + negativeImbalanceVol
+                    + " is below the minimum allowed value 0; interval skipped.";
+        }
+
         return null;
     }
 

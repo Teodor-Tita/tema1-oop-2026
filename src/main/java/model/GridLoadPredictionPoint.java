@@ -16,12 +16,24 @@ public class GridLoadPredictionPoint extends MarketDataPoint {
 
     @Override
     public String validate() {
-        if (quantity == null || quantity < MIN_VALUE) {
-            return "Invalid quantity " + getIntervalIndex();
+        if (quantity == null) {
+            return "Quantity is null; interval skipped.";
         }
-        if (reservesRequiredMW == null || reservesRequiredMW <= MIN_VALUE) {
-            return "Invalid reservesRequiredMW " + getIntervalIndex();
+
+        if (quantity < MIN_VALUE) {
+            return "Quantity " + quantity
+                    + " is below the minimum allowed value 0; interval skipped.";
         }
+
+        if (reservesRequiredMW == null) {
+            return "ReservesRequiredMW is null; interval skipped.";
+        }
+
+        if (reservesRequiredMW <= MIN_VALUE) {
+            return "ReservesRequiredMW " + reservesRequiredMW
+                    + " is not positive; interval skipped.";
+        }
+
         return null;
     }
 

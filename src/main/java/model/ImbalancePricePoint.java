@@ -17,14 +17,24 @@ public class ImbalancePricePoint extends MarketDataPoint {
 
     @Override
     public String validate() {
-        if (positiveImbalancePrice == null || positiveImbalancePrice < MIN_PRICE
-                || positiveImbalancePrice > MAX_PRICE) {
-            return "Invalid positiveImbalancePrice " + getIntervalIndex();
+        if (positiveImbalancePrice == null) {
+            return "PositiveImbalancePrice is null; interval skipped.";
         }
-        if (negativeImbalancePrice == null || negativeImbalancePrice < MIN_PRICE
-                || negativeImbalancePrice > MAX_PRICE) {
-            return "Invalid negativeImbalancePrice " + getIntervalIndex();
+
+        if (positiveImbalancePrice > MAX_PRICE || positiveImbalancePrice < MIN_PRICE) {
+            return "PositiveImbalancePrice " + positiveImbalancePrice
+                    + " exceeds the maximum allowed value 15000 EUR/MWh; interval skipped.";
         }
+
+        if (negativeImbalancePrice == null) {
+            return "NegativeImbalancePrice is null; interval skipped.";
+        }
+
+        if (negativeImbalancePrice > MAX_PRICE || negativeImbalancePrice < MIN_PRICE) {
+            return "NegativeImbalancePrice " + negativeImbalancePrice
+                    + " exceeds the maximum allowed value 15000 EUR/MWh; interval skipped.";
+        }
+
         return null;
     }
 

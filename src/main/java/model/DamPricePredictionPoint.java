@@ -19,14 +19,24 @@ public class DamPricePredictionPoint extends MarketDataPoint {
 
     @Override
     public String validate() {
-        if (predictedPriceEurMwh == null || predictedPriceEurMwh < MIN_PRICE
-                || predictedPriceEurMwh > MAX_PRICE) {
-            return "Invalid predictedPriceEurMwh " + getIntervalIndex();
+        if (predictedPriceEurMwh == null) {
+            return "PredictedPriceEurMwh is null; interval skipped.";
         }
-        if (spikeProbability == null || spikeProbability < MIN_PROBABILITY
-                || spikeProbability > MAX_PROBABILITY) {
-            return "Invalid spikeProbability " + getIntervalIndex();
+
+        if (predictedPriceEurMwh < MIN_PRICE || predictedPriceEurMwh > MAX_PRICE) {
+            return "PredictedPriceEurMwh " + predictedPriceEurMwh
+                    + " is outside the market range [-500, 4000] EUR/MWh; interval skipped.";
         }
+
+        if (spikeProbability == null) {
+            return "SpikeProbability is null; interval skipped.";
+        }
+
+        if (spikeProbability < MIN_PROBABILITY || spikeProbability > MAX_PROBABILITY) {
+            return "SpikeProbability " + spikeProbability
+                    + " is outside the valid range [0.0, 1.0]; interval skipped.";
+        }
+
         return null;
     }
 

@@ -14,9 +14,15 @@ public class DamPricePoint extends MarketDataPoint {
 
     @Override
     public String validate() {
-        if (priceAmount == null || priceAmount < MIN_PRICE || priceAmount > MAX_PRICE) {
-            return "Invalid priceAmount " + getIntervalIndex();
+        if (priceAmount == null) {
+            return "PriceAmount is null; interval skipped.";
         }
+
+        if (priceAmount < MIN_PRICE || priceAmount > MAX_PRICE) {
+            return "PriceAmount " + priceAmount
+                    + " is outside the market range [-500, 4000] EUR/MWh; interval skipped.";
+        }
+
         return null;
     }
 
