@@ -8,6 +8,14 @@ import fileio.InputLoader;
 import java.io.File;
 import java.io.IOException;
 
+import command.Command;
+import command.ImportCommand;
+import command.StartImportCommand;
+import command.StopImportCommand;
+import fileio.CommandInput;
+import repository.MarketDataRepository;
+import simulation.SimulationClock;
+
 /**
  * The entry point to this homework. It runs the checker that tests your implementation.
  */
@@ -47,6 +55,28 @@ public final class Main {
          * output.add(objectNode);
          *
          */
+
+        SimulationClock clock = new SimulationClock();
+        MarketDataRepository repository = new MarketDataRepository();
+
+        for (int i = 0; i < inputLoader.getCommands().size(); i++) {
+            CommandInput cmdInput = inputLoader.getCommands().get(i);
+            Command command = null;
+            String cmdName = cmdInput.getCommand();
+
+            if ("startImport".equals(cmdName)) {
+                command = new StartImportCommand(cmdInput.getTimestamp());
+            } else if ("stopImport".equals(cmdName)) {
+                command = new StopImportCommand(cmdInput.getTimestamp());
+            } else if ("import".equals(cmdName) && cmdInput.getParameters() != null) {
+                command = new ImportCommand(cmdInput.getTimestamp(),
+                        cmdInput.getParameters().getData());
+            }
+
+            if (command != null) {
+                command.execute(clock, repository, output);
+            }
+        }
 
         File outputFile = new File(outputPath);
         outputFile.getParentFile().mkdirs();

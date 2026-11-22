@@ -1,6 +1,7 @@
 package model;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class DailyDocument {
     public static final int INTERVALS_IN_ONE_DAY = 96;
@@ -26,6 +27,44 @@ public class DailyDocument {
         this.points = points;
         this.quantityMeasureUnit = quantityMeasureUnit;
         this.priceMeasureUnit = priceMeasureUnit;
+    }
+
+    public DailyDocument(final String dataType, final String date) {
+        this.biddingZoneDomain = "10YRO-TEL------P";
+        this.periodStart = date + "T00:00";
+        this.periodEnd = date + "T23:45";
+        this.resolution = "PT15M";
+        this.points = new ArrayList<>(INTERVALS_IN_ONE_DAY);
+
+        for (int i = 0; i < INTERVALS_IN_ONE_DAY; i++) {
+            this.points.add(null);
+        }
+
+        if ("GRID_LOAD".equals(dataType) || "GRID_LOAD_PREDICTION".equals(dataType)
+                || "IMBALANCE_VOLUME".equals(dataType)) {
+            this.quantityMeasureUnit = "MWH";
+        } else {
+            this.currencyUnit = "EUR";
+            this.priceMeasureUnit = "MWH";
+        }
+    }
+
+    public void setPoint(final int intervalIndex, final MarketDataPoint point) {
+        int pos = intervalIndex - 1;
+
+        if (pos >= 0 && pos < this.points.size()) {
+            this.points.set(pos, point);
+        }
+    }
+
+    public MarketDataPoint getPoint(final int intervalIndex) {
+        int pos = intervalIndex - 1;
+
+        if (pos >= 0 && pos < this.points.size()) {
+            return this.points.get(pos);
+        }
+
+        return null;
     }
 
     public String getBiddingZoneDomain() {
