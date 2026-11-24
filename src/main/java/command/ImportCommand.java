@@ -17,7 +17,7 @@ import simulation.SimulationClock;
 
 import java.util.List;
 
-public class ImportCommand implements Command {
+public final class ImportCommand implements Command {
     public static final int INTERVALS_PER_HOUR = 4;
     public static final int MINUTES_PER_INTERVAL = 15;
 
@@ -44,21 +44,21 @@ public class ImportCommand implements Command {
         }
 
         if ("DAM_PRICE".equals(dataType)) {
-            return new DamPricePoint(index, item.interval(), item.priceAmount());
+            return new DamPricePoint(index, formatInterval(item.interval()), item.priceAmount());
         } else if ("DAM_PRICE_PREDICTION".equals(dataType)) {
-            return new DamPricePredictionPoint(index, item.interval(),
+            return new DamPricePredictionPoint(index, formatInterval(item.interval()),
                     item.predictedPriceEurMwh(), item.spikeProbability());
         } else if ("GRID_LOAD".equals(dataType)) {
-            return new GridLoadPoint(index, item.interval(),
+            return new GridLoadPoint(index, formatInterval(item.interval()),
                     qty, item.reservesRequiredMW());
         } else if ("GRID_LOAD_PREDICTION".equals(dataType)) {
-            return new GridLoadPredictionPoint(index, item.interval(),
+            return new GridLoadPredictionPoint(index, formatInterval(item.interval()),
                     qty, item.reservesRequiredMW());
         } else if ("IMBALANCE_PRICE".equals(dataType)) {
-            return new ImbalancePricePoint(index, item.interval(),
+            return new ImbalancePricePoint(index, formatInterval(item.interval()),
                     item.positiveImbalancePrice(), item.negativeImbalancePrice());
         } else if ("IMBALANCE_VOLUME".equals(dataType)) {
-            return new ImbalanceVolumePoint(index, item.interval(),
+            return new ImbalanceVolumePoint(index, formatInterval(item.interval()),
                     item.positiveImbalanceVol(), item.negativeImbalanceVol());
         }
 
@@ -119,6 +119,7 @@ public class ImportCommand implements Command {
             }
 
             if (errorMessage != null) {
+                document.setPoint(intervalIndex[i], null);
                 ObjectMapper mapper = new ObjectMapper();
                 ObjectNode warningNode = mapper.createObjectNode();
                 warningNode.put("command", "import");

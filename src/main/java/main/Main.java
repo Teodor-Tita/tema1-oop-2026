@@ -3,15 +3,17 @@ package main;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import command.Command;
+import command.GetCommand;
+import command.ImportCommand;
+import command.PatchCommand;
+import command.StartImportCommand;
+import command.StopImportCommand;
 import fileio.InputLoader;
 
 import java.io.File;
 import java.io.IOException;
 
-import command.Command;
-import command.ImportCommand;
-import command.StartImportCommand;
-import command.StopImportCommand;
 import fileio.CommandInput;
 import repository.MarketDataRepository;
 import simulation.SimulationClock;
@@ -71,6 +73,12 @@ public final class Main {
             } else if ("import".equals(cmdName) && cmdInput.getParameters() != null) {
                 command = new ImportCommand(cmdInput.getTimestamp(),
                         cmdInput.getParameters().getData());
+            } else if ("patch".equals(cmdName) && cmdInput.getParameters() != null) {
+                command = new PatchCommand(cmdInput.getTimestamp(),
+                        cmdInput.getParameters().getData());
+            } else if ("get".equals(cmdName) && cmdInput.getParameters() != null) {
+                command = new GetCommand(cmdInput.getTimestamp(),
+                        cmdInput.getParameters());
             }
 
             if (command != null) {
