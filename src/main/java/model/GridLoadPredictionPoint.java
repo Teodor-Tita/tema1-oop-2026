@@ -1,6 +1,6 @@
 package model;
 
-public class GridLoadPredictionPoint extends MarketDataPoint {
+public final class GridLoadPredictionPoint extends MarketDataPoint {
     public static final double MIN_VALUE = 0.0;
 
     private Double quantity;

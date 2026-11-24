@@ -1,6 +1,6 @@
 package model;
 
-public class ImbalanceVolumePoint extends MarketDataPoint {
+public final class ImbalanceVolumePoint extends MarketDataPoint {
     public static final double MIN_VOLUME = 0.0;
 
     private Double positiveImbalanceVol;

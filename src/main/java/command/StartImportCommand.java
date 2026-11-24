@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import repository.MarketDataRepository;
 import simulation.SimulationClock;
 
-public class StartImportCommand implements Command {
+public final class StartImportCommand implements Command {
     private String timestamp;
 
     public StartImportCommand(final String timestamp) {
@@ -12,9 +12,9 @@ public class StartImportCommand implements Command {
     }
 
     @Override
-    public void execute(SimulationClock clock,
-                 MarketDataRepository repository,
-                 ArrayNode output) {
+    public void execute(final SimulationClock clock,
+                 final MarketDataRepository repository,
+                 final ArrayNode output) {
         clock.startImport(this.timestamp);
     }
 

@@ -1,6 +1,6 @@
 package model;
 
-public class ImbalancePricePoint extends MarketDataPoint {
+public final class ImbalancePricePoint extends MarketDataPoint {
     public static final double MIN_PRICE = -15000.0;
     public static final double MAX_PRICE = 15000.0;
 

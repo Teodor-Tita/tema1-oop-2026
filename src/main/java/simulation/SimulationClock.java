@@ -3,7 +3,7 @@ package simulation;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-public class SimulationClock {
+public final class SimulationClock {
     private LocalDateTime currentTime;
     private boolean toImport;
     private long totalTicks;
@@ -21,6 +21,7 @@ public class SimulationClock {
         this.totalTicks = totalTicks;
     }
 
+    /** imi avanseaza ceasul si returneaza diferenta */
     public long advancing(final String nextTime) {
         LocalDateTime nextTimeWhichCanBeSeen = LocalDateTime.parse(nextTime);
 
@@ -29,7 +30,8 @@ public class SimulationClock {
             return 0;
         }
 
-        long elapsedMinutes = Duration.between(this.currentTime, nextTimeWhichCanBeSeen).toMinutes();
+        long elapsedMinutes = Duration.between(this.currentTime,
+                                nextTimeWhichCanBeSeen).toMinutes();
 
         if (elapsedMinutes < 0) {
             return 0;
@@ -42,11 +44,13 @@ public class SimulationClock {
         return elapsedMinutes;
     }
 
+    /** activeaza ingestia */
     public void startImport(final String timestamp) {
         advancing(timestamp);
         this.toImport = true;
     }
 
+    /** opreste ingestia */
     public void stopImport(final String timestamp) {
         advancing(timestamp);
         this.toImport = false;

@@ -4,13 +4,14 @@ import model.DailyDocument;
 import java.util.HashMap;
 import java.util.Map;
 
-public class MarketDataRepository {
+public final class MarketDataRepository {
     private Map<String, Map<String, DailyDocument>> storage;
 
     public MarketDataRepository() {
         this.storage = new HashMap<>();
     }
 
+    /** imi returneaza datele */
     public DailyDocument select(final String dataType, final String period) {
         Map<String, DailyDocument> documentsByPeriod = storage.get(dataType);
 
@@ -21,6 +22,7 @@ public class MarketDataRepository {
         return documentsByPeriod.get(period);
     }
 
+    /** apoi asta imi insereaza datele */
     public void insert(final String dataType, final String period,
                        final DailyDocument document) {
         if (!this.storage.containsKey(dataType)) {
@@ -36,6 +38,7 @@ public class MarketDataRepository {
         documentsByPeriod.put(period, document);
     }
 
+    /** iar asta imi actualizeaza datele din acea perioada */
     public void update(final String dataType, final String period,
                        final DailyDocument document) {
         Map<String, DailyDocument> documentsByPeriod = storage.get(dataType);

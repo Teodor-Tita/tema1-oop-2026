@@ -1,6 +1,6 @@
 package model;
 
-public class GridLoadPoint extends MarketDataPoint {
+public final class GridLoadPoint extends MarketDataPoint {
     public static final double MIN_VALUE = 0.0;
     public static final double MAX_VALID_CHANGE = 10000.0;
 
@@ -38,6 +38,7 @@ public class GridLoadPoint extends MarketDataPoint {
         return null;
     }
 
+    /** verifica trecerea de 10000 MW, practic limita */
     public String validateChange(final Double previousValidQuantity) {
         if (previousValidQuantity != null
                 && ((this.quantity - previousValidQuantity) > MAX_VALID_CHANGE

@@ -3,7 +3,7 @@ package model;
 import java.util.List;
 import java.util.ArrayList;
 
-public class DailyDocument {
+public final class DailyDocument {
     public static final int INTERVALS_IN_ONE_DAY = 96;
 
     private String biddingZoneDomain;
@@ -49,6 +49,7 @@ public class DailyDocument {
         }
     }
 
+    /** seteaza un punct oa indexul precizat */
     public void setPoint(final int intervalIndex, final MarketDataPoint point) {
         int pos = intervalIndex - 1;
 
@@ -57,6 +58,7 @@ public class DailyDocument {
         }
     }
 
+    /** returneaza un punct la intervalul precizat */
     public MarketDataPoint getPoint(final int intervalIndex) {
         int pos = intervalIndex - 1;
 

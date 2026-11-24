@@ -1,6 +1,6 @@
 package model;
 
-public class DamPricePoint extends MarketDataPoint {
+public final class DamPricePoint extends MarketDataPoint {
     public static final double MIN_PRICE = -500.0;
     public static final double MAX_PRICE = 4000.0;
 
